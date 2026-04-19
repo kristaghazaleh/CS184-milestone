@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="CS 184 milestone report for Tidal Weave: a real-time ocean surface simulation and rendering project." />
+  <title>Tidal Weave — Milestone Report</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="course-line">CS 184 / 284A FINAL PROJECT MILESTONE</div>
+      <h1 class="title">Tidal Weave: Real-Time Spectral Ocean Surface Simulation and Rendering</h1>
+
+      <div class="group-list">
+        <div>Ellie Ghazaleh — 3035111314 — kristaghazaleh@berkeley.edu</div>
+        <div>Johanna Liu — 3038050576 — johanna.liu@berkeley.edu</div>
+        <div>Ece Eris — 3038827560 — eceeris@berkeley.edu</div>
+        <div>Umesh Gopi — 3040663577 — umesh_gopi@berkeley.edu</div>
+      </div>
+
+      <div class="meta milestone-meta">
+        <div><span class="meta-label">Term:</span> Spring 2026</div>
+        <div>
+          <span class="meta-label">Link to webpage:</span>
+          <a class="text-link" href="https://kristaghazaleh.github.io/final_project_proposal-CS184/">
+            https://kristaghazaleh.github.io/final_project_proposal-CS184/
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="Table of contents">
+    <div class="toc-inner">
+      <div class="toc-title">Contents</div>
+      <a href="#Abstract">Abstract</a>
+      <a href="#Methods">Methods</a>
+      <a href="#Progress">Progress</a>
+      <a href="#Slides">Slides</a>
+      <a href="#Video">Video</a>
+    </div>
+  </nav>
+
+  <aside class="side-toc" aria-label="Quick navigation panel">
+    <div class="side-toc-inner">
+      <div class="side-toc-title">Contents</div>
+      <a href="#Abstract">Abstract</a>
+      <a href="#Methods">Methods</a>
+      <a href="#Progress">Progress</a>
+      <a href="#Slides">Slides</a>
+      <a href="#Video">Video</a>
+    </div>
+  </aside>
+
+  <main class="page">
+    <section id="Abstract" class="content">
+      <h2>Abstract</h2>
+
+      <p>
+        Tidal Weave is a real-time ocean surface simulator and renderer grounded in Tessendorf’s spectral ocean framework.
+        For this milestone, we focused on building the backbone the later system depends on: a stable OpenGL pipeline,
+        a tiled ocean patch mesh, animated surface deformation, external shader-file loading, and a first shaded water-surface prototype.
+        Our current renderer already demonstrates the progression from a flat patch to animated displacement and then to a first
+        water-reading shader pass inside a working application. Our next step is to replace the current
+        procedural wave motion with the actual spectral simulation from the Tessendorf model.
+      </p>
+        <figcaption class="caption">
+          Visual target: broad swells, grazing-angle highlights, bluish body color, and a cinematic horizon response.
+        </figcaption>
+      </figure>
+
+      <div class="divider"></div>
+    </section>
+
+    <section id="Methods" class="content">
+      <h2>Methods</h2>
+
+      <h3>Paper and implementation direction</h3>
+      <p>
+        The simulation is organized around a tiled ocean patch, evolving wave motion, and later replacement of the current
+        procedural motion with the actual spectral height field and slope reconstruction from the Tessendorf model.
+        At this milestone stage, our implementation is intentionally focused on the renderer backbone: mesh generation,
+        animated displacement, shader loading, and early shading work.
+      </p>
+
+      <div class="equation-line">
+        <span>h(x,t) = Σ<sub>k</sub> h̃(k,t)e<sup>ik·x</sup></span>
+      </div>
+
+      <p class="equation-follow">
+        This is the target spectral surface model for the next implementation stage.
+      </p>
+
+      <p>
+       The current system supports a tiled ocean patch, a working update loop,
+        procedural surface motion for renderer validation, external GLSL shader loading, and a first shaded result
+        that is driven by displaced geometry. The spectral simulation can be inserted cleanly.
+      </p>
+
+      <div class="divider"></div>
+    </section>
+
+    <section id="Progress" class="content">
+      <h2>Progress</h2>
+
+      <p class="section-intro">
+        The renderer has progressed from a base ocean patch to animated displacement and then to a first water-reading shader pass.
+		The current prototype uses procedural wave motion to validate the rendering and shading pipeline.
+        The next milestone is replacing that motion with the actual spectral simulation from the Tessendorf model.
+      </p>
+	  <p>
+        Concretely, the next geometry step is to move from the current procedural displacement to a spectral height field
+        driven by the actual model. The next shading step is to use slope-consistent normals and a stronger surface-response
+        pipeline tied more directly to the simulated surface. The next usability step is to expose the main controls and
+        debugging views needed for faster iteration toward the final system.
+      </p>
+
+      <div class="threecol milestone-media">
+        <figure class="figure">
+          <div class="figure-box">
+            <img src="images/simple_plane.jpg" alt="Early flat ocean patch rendering." />
+          </div>
+          <figcaption class="caption">Stage 1. Base ocean patch and stable render path.</figcaption>
+        </figure>
+
+        <figure class="figure video-figure">
+          <div class="figure-box media-switch">
+            <video
+              class="screen-video"
+              controls
+              muted
+              playsinline
+              preload="metadata"
+              poster="images/geometry_progress.jpg"
+              src="clips/wave_progress.mp4">
+            </video>
+
+            <img
+              class="print-thumb"
+              src="images/geometry_progress.jpg"
+              alt="Thumbnail from the wireframe animated displacement prototype." />
+          </div>
+          <figcaption class="caption">Stage 2. Wireframe animated displacement prototype.</figcaption>
+        </figure>
+
+        <figure class="figure video-figure">
+          <div class="figure-box media-switch">
+            <video
+              class="screen-video"
+              controls
+              muted
+              playsinline
+              preload="metadata"
+              poster="images/shader_progress.jpg"
+              src="clips/shader_progress.mp4">
+            </video>
+
+            <img
+              class="print-thumb"
+              src="images/shader_progress.jpg"
+              alt="Thumbnail from the first shaded water-surface prototype." />
+          </div>
+          <figcaption class="caption">Stage 3. Shaded water-surface prototype.</figcaption>
+        </figure>
+      </div>
+
+      <div class="divider"></div>
+    </section>
+
+    <section id="Slides" class="content web-only">
+      <h2>Slides</h2>
+
+      <p>
+        The milestone slides summarize the project goal, geometry prototype, shader prototype, and the current integrated system state.
+      </p>
+
+      <div class="slides-viewer">
+		<div class="slides-main">
+		  <img id="active-slide"
+			   src="images/slide1.jpg"
+			   alt="Milestone slide 1"
+			   class="active-slide-image" />
+		</div>
+
+		<div class="slides-thumbs" aria-label="Slide thumbnails">
+		  <button class="slide-thumb active"
+				  type="button"
+				  data-full="images/slide1.jpg"
+				  data-alt="Milestone slide 1">
+			<img src="images/slide1.jpg" alt="Thumbnail for slide 1" />
+		  </button>
+
+		  <button class="slide-thumb"
+				  type="button"
+				  data-full="images/slide2.jpg"
+				  data-alt="Milestone slide 2">
+			<img src="images/slide2.jpg" alt="Thumbnail for slide 2" />
+		  </button>
+		</div>
+	  </div>
+	</section>
+
+    <section id="Video" class="content web-only">
+      <h2>Video</h2>
+
+      <p>
+        The milestone video demonstrates the current prototype and explains the geometry, shading, and integration work completed so far.
+      </p>
+
+      <div class="embed-box video-embed-box">
+        <!-- Replace the src below with your video embed URL -->
+        <iframe
+          src="clips/milestone_video.mp4"
+          title="Milestone video"
+          loading="lazy"
+          allowfullscreen>
+        </iframe>
+      </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">Tidal Weave — CS 184 Milestone Report</div>
+  </footer>
+</body>
+</html>
+<script>
+  const activeSlide = document.getElementById('active-slide');
+  const thumbButtons = document.querySelectorAll('.slide-thumb');
+
+  thumbButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      activeSlide.src = button.dataset.full;
+      activeSlide.alt = button.dataset.alt;
+
+      thumbButtons.forEach((btn) => btn.classList.remove('active'));
+      button.classList.add('active');
+    });
+  });
+</script>
